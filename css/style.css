@@ -3071,6 +3071,8 @@ body { background: var(--paper); background-image: none; color: var(--ink); }
 .thumb-violet { background: var(--loden); }
 .thumb-clay { background: var(--wine-deep); }
 .thumb-moss { background: var(--olive); }
+.thumb-wine { background: var(--wine); }
+.thumb-deep { background: var(--moss); }
 .card-thumb-placeholder .placeholder-art { color: var(--on-green); }
 .card-thumb-placeholder .placeholder-art span { border-radius: var(--radius-xs); border-color: rgba(245, 245, 239, 0.55); }
 
