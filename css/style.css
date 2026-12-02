@@ -1907,6 +1907,61 @@ button {
   border: none;
 }
 
+/* View-only slide viewer */
+.modal-container.is-slides .modal-media-frame {
+  aspect-ratio: auto;
+  display: block;
+  background: #ffffff;
+}
+.slide-viewer {
+  width: 100%;
+  background: #ffffff;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.slide-stage-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.slide-stage {
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat;
+}
+.slide-shield { position: absolute; inset: 0; }
+.slide-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.slide-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.slide-nav:hover { background: var(--olive); border-color: var(--olive); color: #ffffff; }
+.slide-nav:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.slide-counter {
+  min-width: 56px;
+  text-align: center;
+  color: var(--ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Pinterest Masonry Gallery Grid */
 .pinterest-gallery-grid {
   column-count: 3;

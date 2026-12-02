@@ -566,6 +566,53 @@ const metasageGalleryItems = [
   { src: 'assets/img/social/employer_promo_03.webp', title: 'Employer Promo Landscape' }
 ];
 
+/* View-only slide viewer: images are painted as CSS backgrounds under a
+   transparent shield, with drag and context menu disabled. This deters casual
+   saving; it cannot stop screenshots or someone reading the network tab. */
+function renderSlideViewer(frame, slides, title) {
+  if (!slides.length) return;
+  let i = 0;
+  frame.innerHTML = `
+    <div class="slide-viewer" role="region" aria-roledescription="slide viewer" aria-label="${title}">
+      <div class="slide-stage-wrap">
+        <div class="slide-stage" role="img"></div>
+        <div class="slide-shield" aria-hidden="true"></div>
+      </div>
+      <div class="slide-controls">
+        <button class="slide-nav slide-prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="slide-counter" aria-live="polite"></span>
+        <button class="slide-nav slide-next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>`;
+  frame.closest('.modal-container')?.classList.add('is-slides');
+  const viewer = frame.querySelector('.slide-viewer');
+  const stage = viewer.querySelector('.slide-stage');
+  const counter = viewer.querySelector('.slide-counter');
+  const show = (n) => {
+    i = (n + slides.length) % slides.length;
+    stage.style.backgroundImage = `url("${slides[i]}")`;
+    stage.setAttribute('aria-label', `${title}, slide ${i + 1} of ${slides.length}`);
+    counter.textContent = `${i + 1} / ${slides.length}`;
+    const next = new Image(); next.src = slides[(i + 1) % slides.length];
+  };
+  viewer.querySelector('.slide-prev').addEventListener('click', (e) => { e.stopPropagation(); show(i - 1); });
+  viewer.querySelector('.slide-next').addEventListener('click', (e) => { e.stopPropagation(); show(i + 1); });
+  ['contextmenu', 'dragstart', 'selectstart'].forEach(ev => viewer.addEventListener(ev, e => e.preventDefault()));
+  let x0 = null;
+  viewer.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+  });
+  frame._slideKeys = (e) => {
+    if (e.key === 'ArrowRight') show(i + 1);
+    else if (e.key === 'ArrowLeft') show(i - 1);
+  };
+  document.addEventListener('keydown', frame._slideKeys);
+  show(0);
+}
+
 function initLightboxModal() {
   const modal = document.getElementById('media-modal');
   const modalContainer = modal ? modal.querySelector('.modal-container') : null;
@@ -625,6 +672,8 @@ function initLightboxModal() {
           modalFrame.innerHTML = `<iframe src="${mediaSrc}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         } else if (mediaType === 'image') {
           modalFrame.innerHTML = `<img src="${mediaSrc}" alt="${title}">`;
+        } else if (mediaType === 'slides') {
+          renderSlideViewer(modalFrame, (mediaSrc || '').split('|').filter(Boolean), title);
         }
       }
 
@@ -634,7 +683,12 @@ function initLightboxModal() {
   });
 
   function closeModal() {
+    if (modalFrame._slideKeys) {
+      document.removeEventListener('keydown', modalFrame._slideKeys);
+      modalFrame._slideKeys = null;
+    }
     modal.classList.remove('active');
+    modalContainer.classList.remove('is-slides');
     modalFrame.innerHTML = '';
     modalContainer.classList.remove('is-gallery');
     document.body.style.overflow = '';
