@@ -627,6 +627,16 @@ function initLightboxModal() {
 
   if (!modal || !modalContainer) return;
 
+  // Elsewhere on the page (e.g. a case-study card): open a portfolio card's preview in place
+  document.querySelectorAll('[data-open-card]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      const target = document.getElementById(el.getAttribute('data-open-card'));
+      if (!target) return;
+      e.preventDefault();
+      target.click();
+    });
+  });
+
   document.querySelectorAll('.open-modal-trigger').forEach(trigger => {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
