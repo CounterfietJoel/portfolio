@@ -1,16 +1,53 @@
+# OS / editor junk
 .DS_Store
 Thumbs.db
+desktop.ini
 *.log
-scratch/
-# Keep source files out of the public site
-*.pptx
-*.potx
-*.xml
-*.zip
-*.mp4
-*.obj
-*.mtl
+.vscode/
+.idea/
 
-# Local preview helper
+# Local helpers and scratch work
+scratch/
 preview.bat
 push.bat
+.claude/
+
+# Secrets: never commit these
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+secrets*.json
+*.bundle
+
+# Source and working files: keep them out of the public site
+*.pptx
+*.potx
+*.ppt
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.psd
+*.ai
+*.fig
+*.xml
+*.zip
+*.rar
+*.7z
+
+# Large media and 3D sources (publish web-ready exports only)
+*.mp4
+*.mov
+*.obj
+*.mtl
+*.fbx
+*.glb
+*.gltf
+*.blend

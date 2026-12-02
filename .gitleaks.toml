@@ -1,0 +1,8 @@
+# Uses gitleaks' default rules, plus one allowlist entry.
+[extend]
+useDefault = true
+
+[allowlist]
+regexTarget = "line"
+description = "Web3Forms access keys are public by design (they sit in the page's JavaScript)."
+regexes = ['''ACCESS_KEY = '[0-9a-f-]{36}'''']
