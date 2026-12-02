@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAvatarEasterEgg();
   initLightboxModal();
   initContactForm();
-  // initMoviePlaceholderEasterEgg(); // off: the brand keeps one joke per page (the slide rules)
+  initMoviePlaceholderEasterEgg();
   initConsoleEasterEgg();
   initNavbarScroll();
   initSmoothNavScrollOffset();
